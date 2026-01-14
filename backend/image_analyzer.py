@@ -42,22 +42,11 @@ class ImageAnalyzer:
             'party': ['fruity', 'sweet', 'warm spicy', 'amber', 'aromatic']
         }
         
-        # Initialize CLIP model if available
+        # Initialize CLIP model lazily (only when needed)
         self.clip_available = False
         self.clip_model = None
         self.clip_processor = None
-        
-        if CLIP_AVAILABLE:
-            try:
-                print("Loading CLIP model...")
-                self.clip_model = CLIPModel.from_pretrained("openai/clip-vit-base-patch32")
-                self.clip_processor = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32")
-                self.clip_available = True
-                print("CLIP model loaded successfully")
-            except Exception as e:
-                print(f"Failed to load CLIP model: {e}")
-                print("Falling back to rule-based occasion inference")
-                self.clip_available = False
+        self._clip_loaded = False
     
     def extract_dominant_colors(self, image: Image.Image, k: int = 5) -> List[Tuple[int, int, int]]:
         """Extract dominant colors from image using K-means clustering"""
@@ -172,8 +161,42 @@ class ImageAnalyzer:
         else:
             return 'casual'
     
+    def _load_clip_model(self):
+        """Lazily load CLIP model only when needed"""
+        if self._clip_loaded:
+            return
+        
+        if not CLIP_AVAILABLE:
+            self.clip_available = False
+            return
+        
+        try:
+            print("Loading CLIP model (lazy loading)...")
+            # Use CPU to save memory
+            self.clip_model = CLIPModel.from_pretrained(
+                "openai/clip-vit-base-patch32",
+                torch_dtype=torch.float32
+            )
+            # Move to CPU explicitly to save memory
+            self.clip_model = self.clip_model.to('cpu')
+            self.clip_model.eval()
+            
+            self.clip_processor = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32")
+            self.clip_available = True
+            self._clip_loaded = True
+            print("CLIP model loaded successfully")
+        except Exception as e:
+            print(f"Failed to load CLIP model: {e}")
+            print("Falling back to rule-based occasion inference")
+            self.clip_available = False
+            self._clip_loaded = True  # Mark as attempted to avoid retrying
+    
     def infer_occasion_clip(self, image: Image.Image) -> Optional[Dict[str, Any]]:
         """Infer occasion using CLIP zero-shot classification"""
+        # Load model lazily if not already loaded
+        if not self._clip_loaded:
+            self._load_clip_model()
+        
         if not self.clip_available:
             return None
         

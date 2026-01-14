@@ -1,4 +1,4 @@
-# Core Framework
+  # Core Framework
 fastapi>=0.104.1
 uvicorn>=0.24.0
 python-multipart>=0.0.21
@@ -12,6 +12,8 @@ Pillow>=10.0.0
 opencv-python-headless>=4.8.0
 
 # AI/ML (CLIP for occasion inference)
+# Note: For lower memory usage, install CPU-only PyTorch:
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 torch>=2.0.0
 transformers>=4.30.0
 torchvision>=0.15.0

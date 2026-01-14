@@ -132,8 +132,11 @@ web: cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT
 
 3. **Deploy to Render**:
    - Connect your GitHub repo
-   - Set build command: `pip install -r backend/requirements.txt`
-   - Set start command: `cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT`
+   - **Root Directory**: `backend`
+   - **Build Command**: `pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements.txt`
+   - **Start Command**: `uvicorn main:app --host 0.0.0.0 --port $PORT`
+   - **Instance Type**: Use at least **Starter ($7/month)** - Free tier (512MB) is insufficient for CLIP model
+   - **Note**: CLIP model loads lazily (only when image analysis is needed) to save memory
 
 ### Deploy Frontend (GitHub Pages, Netlify, Vercel)
 
