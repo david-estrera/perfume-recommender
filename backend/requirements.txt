@@ -1,0 +1,23 @@
+# Core Framework
+fastapi>=0.104.1
+uvicorn>=0.24.0
+python-multipart>=0.0.21
+
+# Data Processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Image Processing
+Pillow>=10.0.0
+opencv-python-headless>=4.8.0
+
+# AI/ML (CLIP for occasion inference)
+torch>=2.0.0
+transformers>=4.30.0
+torchvision>=0.15.0
+
+# Web Scraping (for fetching perfume images)
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+cloudscraper>=1.2.71

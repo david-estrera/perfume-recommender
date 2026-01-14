@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfume Recommender</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Perfume Recommender</h1>
+            <p class="subtitle">Discover your perfect scent through your favorite notes or your outfit</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-button active" data-tab="text">By Favorite Scent</button>
+            <button class="tab-button" data-tab="image">By Outfit (OOTD)</button>
+            <button class="tab-button" data-tab="collection">My Collection</button>
+        </nav>
+
+        <!-- Text-based recommendation -->
+        <div class="tab-content active" id="text-tab">
+            <div class="input-section">
+                <label for="perfume-dropdown">Or select a fragrance:</label>
+                <div class="dropdown-container">
+                    <input type="text" id="perfume-search" placeholder="Search fragrances..." autocomplete="off">
+                    <div id="perfume-dropdown" class="dropdown-list"></div>
+                </div>
+                <label for="scent-input" style="margin-top: 20px;">Or describe your favorite scent:</label>
+                <textarea id="scent-input" placeholder="e.g., woody, floral, citrus, fresh, vanilla..."></textarea>
+                <div class="filter-section">
+                    <label class="filter-label">
+                        <input type="checkbox" id="filter-collection-text">
+                        Show only from my collection
+                    </label>
+                </div>
+                <button id="search-text-btn" class="primary-btn">Find Recommendations</button>
+            </div>
+            <div id="text-results" class="results"></div>
+        </div>
+
+        <!-- Image-based recommendation -->
+        <div class="tab-content" id="image-tab">
+            <div class="input-section">
+                <label for="image-input">Upload your outfit photo:</label>
+                <div class="image-upload-area" id="image-upload-area">
+                    <input type="file" id="image-input" accept="image/*" style="display: none;">
+                    <div class="upload-placeholder">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p>Click to upload or drag and drop</p>
+                        <p class="upload-hint">PNG, JPG, GIF up to 10MB</p>
+                    </div>
+                    <img id="image-preview" style="display: none;" alt="Preview">
+                </div>
+                <div class="filter-section">
+                    <label class="filter-label">
+                        <input type="checkbox" id="filter-collection-image">
+                        Show only from my collection
+                    </label>
+                </div>
+                <button id="search-image-btn" class="primary-btn" disabled>Find Recommendations</button>
+            </div>
+            <div id="occasion-display" class="occasion-display" style="display: none;"></div>
+            <div id="image-results" class="results"></div>
+        </div>
+
+        <!-- Collection view -->
+        <div class="tab-content" id="collection-tab">
+            <div class="collection-header">
+                <h2>My Perfume Collection</h2>
+                <p id="collection-count">0 perfumes</p>
+            </div>
+            
+            <!-- Add to collection search -->
+            <div class="add-to-collection-section">
+                <label for="collection-search">Add a fragrance to your collection:</label>
+                <div class="dropdown-container">
+                    <input type="text" id="collection-search" placeholder="Search fragrances to add..." autocomplete="off">
+                    <div id="collection-dropdown" class="dropdown-list"></div>
+                </div>
+            </div>
+            
+            <div id="collection-results" class="results"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
